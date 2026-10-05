@@ -1,7 +1,7 @@
 'use client'
 
-const APP_STORE_URL = 'https://apps.apple.com/us/app/voxtrade/id6759360506'
-const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.app.voxtrade'
+export const APP_STORE_URL = 'https://apps.apple.com/us/app/voxtrade/id6759360506'
+export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.app.voxtrade'
 
 type BadgeProps = {
   className?: string

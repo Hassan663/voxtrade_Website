@@ -12,20 +12,41 @@ export default function ContactPage() {
     email: '',
     subject: '',
     message: '',
+    _gotcha: '',
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [error, setError] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500))
-    
-    setIsSubmitting(false)
-    setIsSubmitted(true)
-    setFormData({ name: '', email: '', subject: '', message: '' })
+    setError('')
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+      const data = await res.json().catch(() => null)
+
+      if (!res.ok || !data?.ok) {
+        setError(
+          res.status === 400 && data?.error
+            ? data.error
+            : 'Something went wrong sending your message. Please try again or email brendan@voxtradeapp.com.'
+        )
+        return
+      }
+
+      setIsSubmitted(true)
+      setFormData({ name: '', email: '', subject: '', message: '', _gotcha: '' })
+    } catch {
+      setError('Network error. Please check your connection and try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const contactInfo = [
@@ -201,6 +222,27 @@ export default function ContactPage() {
                       </>
                     )}
                   </motion.button>
+
+                  {error && (
+                    <p role="alert" className="text-sm text-red-400 text-center">
+                      {error}
+                    </p>
+                  )}
+
+                  {/* Honeypot: hidden from people, bots fill it in */}
+                  <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+                    <label>
+                      Leave this field empty
+                      <input
+                        type="text"
+                        name="_gotcha"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={formData._gotcha}
+                        onChange={(e) => setFormData({ ...formData, _gotcha: e.target.value })}
+                      />
+                    </label>
+                  </div>
                 </form>
               )}
             </motion.div>

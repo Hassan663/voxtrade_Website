@@ -2,10 +2,8 @@
 
 import { motion } from 'framer-motion'
 import {
-  Star,
   CheckCircle2,
   Download as DownloadIcon,
-  Shield,
   Zap,
   Bell,
   QrCode,
@@ -26,13 +24,6 @@ export default function DownloadPage() {
   const reasons = [
     { icon: Zap, title: 'Real-Time Data', desc: 'SEC filings, news, and price action streamed live to your device.' },
     { icon: Bell, title: 'Push Alerts', desc: 'Be the first to know about every market-moving signal.' },
-    { icon: Shield, title: 'Bank-Level Security', desc: 'AES-256 encryption, zero-knowledge architecture.' },
-  ]
-
-  const reviews = [
-    { name: 'Marcus T.', rating: 5, text: 'Caught a 30% move on a politician buy alert. This app pays for itself.' },
-    { name: 'Sarah K.', rating: 5, text: 'The AI assistant alone is worth it. Like having a Bloomberg terminal in my pocket.' },
-    { name: 'David L.', rating: 5, text: 'Finally - insider trade alerts that actually arrive in real time.' },
   ]
 
   return (
@@ -140,42 +131,6 @@ export default function DownloadPage() {
                   <h3 className="font-semibold">{r.platform}</h3>
                 </div>
                 <p className="text-gray-400 text-sm">{r.detail}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Reviews */}
-      <section className="section-padding bg-dark-100">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-4xl font-bold mb-4">From the App Stores</h2>
-            <p className="text-xl text-gray-400">Real reviews from real traders.</p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {reviews.map((r, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="card"
-              >
-                <div className="flex mb-3">
-                  {[...Array(r.rating)].map((_, j) => (
-                    <Star key={j} className="w-4 h-4 fill-primary text-primary" />
-                  ))}
-                </div>
-                <p className="text-gray-300 mb-4">&ldquo;{r.text}&rdquo;</p>
-                <p className="text-sm text-gray-500">- {r.name}</p>
               </motion.div>
             ))}
           </div>

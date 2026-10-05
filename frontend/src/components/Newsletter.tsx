@@ -6,13 +6,38 @@ import { useState } from 'react'
 
 const Newsletter = () => {
   const [email, setEmail] = useState('')
+  const [gotcha, setGotcha] = useState('')
   const [isSubscribed, setIsSubscribed] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [error, setError] = useState('')
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (email) {
+    if (!email) return
+    setIsSubmitting(true)
+    setError('')
+
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, _gotcha: gotcha }),
+      })
+      const data = await res.json().catch(() => null)
+
+      if (!res.ok || !data?.ok) {
+        setError(
+          res.status === 400 && data?.error ? data.error : 'Something went wrong. Please try again in a moment.'
+        )
+        return
+      }
+
       setIsSubscribed(true)
       setEmail('')
+    } catch {
+      setError('Network error. Please check your connection and try again.')
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -62,6 +87,20 @@ const Newsletter = () => {
           {/* Form */}
           {!isSubscribed ? (
             <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+              {/* Honeypot: hidden from people, bots fill it in */}
+              <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+                <label>
+                  Leave this field empty
+                  <input
+                    type="text"
+                    name="_gotcha"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={gotcha}
+                    onChange={(e) => setGotcha(e.target.value)}
+                  />
+                </label>
+              </div>
               <div className="flex-1 relative group">
                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 group-focus-within:text-primary transition-colors" />
                 <input
@@ -75,11 +114,12 @@ const Newsletter = () => {
               </div>
               <motion.button
                 type="submit"
+                disabled={isSubmitting}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="btn-primary flex items-center justify-center gap-2 whitespace-nowrap"
+                className="btn-primary flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Subscribe
+                {isSubmitting ? 'Subscribing...' : 'Subscribe'}
                 <ArrowRight size={20} />
               </motion.button>
             </form>
@@ -92,8 +132,14 @@ const Newsletter = () => {
               <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
                 <Check className="w-5 h-5 text-white" />
               </div>
-              <span className="text-green-400 font-medium">You're subscribed! Check your inbox.</span>
+              <span className="text-green-400 font-medium">Thanks! We&apos;ve got your email and will be in touch.</span>
             </motion.div>
+          )}
+
+          {error && (
+            <p role="alert" className="text-sm text-red-400 mt-4">
+              {error}
+            </p>
           )}
 
           {/* Privacy Note */}

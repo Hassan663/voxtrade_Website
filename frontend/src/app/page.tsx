@@ -1,5 +1,3 @@
-'use client'
-
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import Features from '@/components/Features'
@@ -9,7 +7,6 @@ import PoliticianTrades from '@/components/PoliticianTrades'
 import TrumpTracker from '@/components/TrumpTracker'
 import VoxAI from '@/components/VoxAI'
 import Pricing from '@/components/Pricing'
-import Testimonials from '@/components/Testimonials'
 import DownloadCTA from '@/components/DownloadCTA'
 import FAQ from '@/components/FAQ'
 import Newsletter from '@/components/Newsletter'
@@ -28,7 +25,6 @@ export default function Home() {
       <TrumpTracker />
       <VoxAI />
       <Pricing />
-      <Testimonials />
       <DownloadCTA />
       <FAQ />
       <Newsletter />
