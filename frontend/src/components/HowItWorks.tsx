@@ -9,13 +9,13 @@ const HowItWorks = () => {
       icon: Download,
       step: '01',
       title: 'Download the App',
-      description: 'Get VoxTrade free on iOS or Android. Setup takes less than 2 minutes.',
+      description: 'Get VoxTrade free on iOS or Android.',
     },
     {
       icon: UserPlus,
       step: '02',
       title: 'Create Your Account',
-      description: 'Sign up with email or use Google/Apple login for instant access.',
+      description: 'Sign up with email or use Google/Apple login.',
     },
     {
       icon: Bell,
@@ -27,7 +27,7 @@ const HowItWorks = () => {
       icon: TrendingUp,
       step: '04',
       title: 'Trade Smarter',
-      description: 'Use real-time insights to make informed trading decisions.',
+      description: 'Use near real-time market information to stay informed.',
     },
   ]
 
@@ -61,7 +61,7 @@ const HowItWorks = () => {
             <span className="gradient-text">4 Simple Steps</span>
           </h2>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            From download to your first trade insight in under 5 minutes.
+            From download to your first market insight in a few simple steps.
           </p>
         </motion.div>
 

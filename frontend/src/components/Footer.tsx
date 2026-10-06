@@ -20,9 +20,9 @@ const TikTokIcon: ComponentType<{ className?: string }> = ({ className }) => (
 const Footer = () => {
   const footerLinks = {
     product: [
-      { name: 'Features', href: '#features' },
-      { name: 'Pricing', href: '#pricing' },
-      { name: 'Download', href: '#download' },
+      { name: 'Features', href: '/#features' },
+      { name: 'Pricing', href: '/#pricing' },
+      { name: 'Download', href: '/#download' },
     ],
     company: [
       { name: 'About Us', href: '/about' },
@@ -39,9 +39,9 @@ const Footer = () => {
 
   const socialLinks: { icon: ComponentType<{ className?: string }>; href: string; label: string }[] = [
     { icon: XIcon, href: 'https://x.com/VoxTradeAI', label: 'X' },
-    { icon: Instagram, href: 'https://www.instagram.com/p/DYfihWwgvGn/', label: 'Instagram' },
+    { icon: Instagram, href: 'https://www.instagram.com/voxtradeapp/', label: 'Instagram' },
     { icon: Youtube, href: 'https://www.youtube.com/channel/UC_PX5goQV27D3PQnRTxd54w', label: 'YouTube' },
-    { icon: TikTokIcon, href: 'https://www.tiktok.com/@voxtradeapp?lang=en', label: 'TikTok' },
+    { icon: TikTokIcon, href: 'https://www.tiktok.com/@voxtradeapp', label: 'TikTok' },
   ]
 
   return (
@@ -81,7 +81,7 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-gray-400 mb-6 max-w-sm text-center md:text-left text-sm sm:text-base">
-              Trade Smarter. Together. Get real-time insider trades, politician trades, and AI-powered market insights.
+              Trade Smarter. Together. Get near real-time insider trades, politician trades, and AI-powered market insights.
             </p>
 
             {/* Contact Info */}

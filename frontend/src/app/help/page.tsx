@@ -5,8 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   HelpCircle,
   Mail,
-  MessageCircle,
-  Book,
   Search,
   ChevronDown,
   ArrowRight,
@@ -26,22 +24,22 @@ export default function HelpPage() {
   const [query, setQuery] = useState('')
 
   const categories = [
-    { icon: Smartphone, title: 'Getting Started', desc: 'Install, sign up, and set up your first watchlist.', count: 8 },
-    { icon: TrendingUp, title: 'Trading Features', desc: 'Insider trades, politician trades, and signals.', count: 12 },
-    { icon: Bot, title: 'VoxAI', desc: 'Using the AI assistant effectively.', count: 6 },
-    { icon: Bell, title: 'Alerts & Notifications', desc: 'Custom alerts and push notifications.', count: 7 },
-    { icon: CreditCard, title: 'Billing & Plans', desc: 'Subscriptions, refunds, and upgrades.', count: 9 },
-    { icon: Shield, title: 'Account & Security', desc: 'Login, 2FA, and account recovery.', count: 5 },
+    { icon: Smartphone, title: 'Getting Started', desc: 'Install, sign up, and set up your first watchlist.' },
+    { icon: TrendingUp, title: 'Trading Features', desc: 'Insider trades, politician trades, and Trump Tracker.' },
+    { icon: Bot, title: 'VoxAI', desc: 'Using the AI assistant effectively.' },
+    { icon: Bell, title: 'Alerts & Notifications', desc: 'Custom alerts and push notifications.' },
+    { icon: CreditCard, title: 'Billing & Plans', desc: 'Subscriptions, refunds, and upgrades.' },
+    { icon: Shield, title: 'Account & Security', desc: 'Login, 2FA, and account recovery.' },
   ]
 
   const faqs = [
     {
       q: 'Is VoxTrade really free?',
-      a: 'Yes. Our free plan includes real-time insider trades, politician trades, Trump Tracker, and VoxAI access. Premium plans add historical data, advanced screeners, and unlimited custom alerts - but the free plan is fully functional, forever.',
+      a: 'Yes, there is a free plan. It includes Stock News, Trending Tickers, Trump Tracker, Basic Market Data, and a Personal Watchlist. Standard ($19.99/month) adds Insider Trades, Politician Trades, Earnings & IPO Calendar, and Push Notifications. Pro ($39.99/month) adds BioPharma Catalysts, Volatility Scanner, and VoxAI Insights.',
     },
     {
       q: 'How fast are insider trade alerts?',
-      a: 'Our system parses SEC Form 4 filings within 60 seconds of submission. Push notifications typically arrive on your device within 90 seconds total - far faster than any free service.',
+      a: 'Insider trade data comes from SEC Form 4 filings and is updated in near real-time, as soon as filings are available. Insider Trades and Push Notifications are included in the Standard and Pro plans.',
     },
     {
       q: 'Where does politician trade data come from?',
@@ -49,11 +47,11 @@ export default function HelpPage() {
     },
     {
       q: 'Can I customize alerts for specific stocks?',
-      a: 'Yes. You can create alerts for specific tickers, insider roles (CEO, CFO, etc.), transaction sizes, or specific politicians. Free users get up to 10 custom alerts; Premium is unlimited.',
+      a: 'Yes. You can create alerts for specific tickers, insider roles (CEO, CFO, etc.), transaction sizes, or specific politicians. Push Notifications are included in the Standard and Pro plans.',
     },
     {
       q: 'Is my financial data secure?',
-      a: 'VoxTrade does not connect to your brokerage accounts and never sees your trades. Account data is encrypted with AES-256, transit is secured with TLS 1.3, and we use a zero-knowledge architecture for sensitive preferences.',
+      a: 'VoxTrade does not connect to your brokerage accounts and never sees your trades. We take data protection seriously. See our Privacy Policy for details on what we collect and how it is protected.',
     },
     {
       q: 'How do I cancel my subscription?',
@@ -65,7 +63,7 @@ export default function HelpPage() {
     },
     {
       q: 'Which devices are supported?',
-      a: 'iOS 15.0+ (iPhone, iPad, Apple Silicon Mac) and Android 8.0+ (phones, tablets, Chromebooks). A web app is in beta - sign up for early access in Settings.',
+      a: 'VoxTrade is available on iPhone, iPad, and Android devices.',
     },
   ]
 
@@ -97,7 +95,7 @@ export default function HelpPage() {
               <span className="gradient-text">help you?</span>
             </h1>
             <p className="text-xl text-gray-400 mb-8">
-              Search our help articles or browse categories below. Real humans available 24/7 if you need them.
+              Search our FAQs or browse categories below.
             </p>
 
             {/* Search */}
@@ -143,10 +141,7 @@ export default function HelpPage() {
                   <c.icon className="w-6 h-6 text-primary" />
                 </div>
                 <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">{c.title}</h3>
-                <p className="text-gray-400 text-sm mb-4">{c.desc}</p>
-                <span className="text-xs text-primary font-medium flex items-center gap-1">
-                  {c.count} articles <ArrowRight className="w-3 h-3" />
-                </span>
+                <p className="text-gray-400 text-sm">{c.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -218,10 +213,10 @@ export default function HelpPage() {
             className="text-center mb-12"
           >
             <h2 className="text-4xl font-bold mb-4">Still need help?</h2>
-            <p className="text-xl text-gray-400">Choose the support channel that works for you.</p>
+            <p className="text-xl text-gray-400">Support is available by email.</p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div className="grid gap-6 max-w-md mx-auto">
             <motion.a
               href="mailto:brendan@voxtradeapp.com"
               initial={{ opacity: 0, y: 20 }}
@@ -234,39 +229,9 @@ export default function HelpPage() {
                 <Mail className="w-7 h-7 text-primary" />
               </div>
               <h3 className="font-semibold mb-2">Email Support</h3>
-              <p className="text-gray-400 text-sm mb-3">Reply within 24 hours.</p>
+              <p className="text-gray-400 text-sm mb-3">We aim to respond within 1 business day.</p>
               <span className="text-primary text-sm">brendan@voxtradeapp.com</span>
             </motion.a>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -5 }}
-              className="card text-center cursor-pointer"
-            >
-              <div className="w-14 h-14 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center mx-auto mb-4">
-                <MessageCircle className="w-7 h-7 text-primary" />
-              </div>
-              <h3 className="font-semibold mb-2">Live Chat</h3>
-              <p className="text-gray-400 text-sm mb-3">Available 24/7 in the app.</p>
-              <span className="text-primary text-sm">Open in app</span>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -5 }}
-              className="card text-center cursor-pointer"
-            >
-              <div className="w-14 h-14 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center mx-auto mb-4">
-                <Book className="w-7 h-7 text-primary" />
-              </div>
-              <h3 className="font-semibold mb-2">User Guide</h3>
-              <p className="text-gray-400 text-sm mb-3">In-depth documentation.</p>
-              <span className="text-primary text-sm">Read the docs</span>
-            </motion.div>
           </div>
         </div>
       </section>
@@ -282,7 +247,7 @@ export default function HelpPage() {
             <HelpCircle className="w-16 h-16 text-primary mx-auto mb-6" />
             <h2 className="text-4xl font-bold mb-6">Can&apos;t find what you need?</h2>
             <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
-              Our team replies to every message. Most queries resolved in under 4 hours.
+              Email our support team at brendan@voxtradeapp.com. We aim to respond within 1 business day.
             </p>
             <Link href="mailto:brendan@voxtradeapp.com" className="btn-primary inline-flex items-center gap-2">
               Contact Support <ArrowRight className="w-4 h-4" />

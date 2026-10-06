@@ -12,6 +12,7 @@ import {
   VolumeX,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import SampleDataBadge from '@/components/SampleDataBadge'
 
 const TrumpTracker = () => {
   const [speakingId, setSpeakingId] = useState<number | null>(null)
@@ -19,21 +20,21 @@ const TrumpTracker = () => {
   const posts = [
     {
       text: 'Just spoke with Tim Cook about bringing iPhone manufacturing to the USA. Big things coming for American jobs! 🇺🇸',
-      time: '2 hours ago',
+      time: 'Example',
       impact: 'BULLISH',
       tickers: ['AAPL', 'FOXC'],
       change: '+2.3%',
     },
     {
       text: 'The Federal Reserve is KILLING our economy with high interest rates. They need to CUT NOW!',
-      time: '5 hours ago',
+      time: 'Example',
       impact: 'BEARISH',
       tickers: ['SPY', 'QQQ'],
       change: '-0.8%',
     },
     {
       text: 'China tariffs are coming. American steel and manufacturing will be PROTECTED!',
-      time: '1 day ago',
+      time: 'Example',
       impact: 'MIXED',
       tickers: ['X', 'NUE', 'BABA'],
       change: '+1.5%',
@@ -118,8 +119,8 @@ const TrumpTracker = () => {
               </span>
             </h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-400 mb-8">
-              Trump&apos;s Truth Social posts can move markets in minutes. Get instant alerts on market-relevant
-              statements before they impact stock prices.
+              Trump Tracker collects Trump&apos;s posts and statements and shows related market news in
+              near real-time.
             </p>
 
             {/* Features */}
@@ -134,7 +135,7 @@ const TrumpTracker = () => {
                 <div className="w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/30 flex items-center justify-center">
                   <Clock className="w-5 h-5 text-red-400" />
                 </div>
-                <span className="text-gray-300">Real-time push notifications</span>
+                <span className="text-gray-300">Near real-time push notifications</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/30 flex items-center justify-center">
@@ -169,6 +170,7 @@ const TrumpTracker = () => {
             <div className="absolute inset-0 bg-red-500/10 blur-3xl rounded-full scale-75" />
 
             <div className="relative space-y-4">
+              <SampleDataBadge />
               {posts.map((post, index) => {
                 const isSpeaking = speakingId === index
                 return (

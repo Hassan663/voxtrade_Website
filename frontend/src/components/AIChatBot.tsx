@@ -14,9 +14,9 @@ const SAMPLE_QUESTIONS = [
 ]
 
 const DUMMY_RESPONSE =
-  "I'm currently in demo mode. In the full app, I can analyze stocks, track insider trades, and give you real-time market insights. Download VoxTrade to unlock my full potential! 🚀"
+  "I'm currently in demo mode. In the full app, I can analyze stocks, track insider trades, and give you near real-time market insights. Download VoxTrade to unlock my full potential! 🚀"
 
-const WELCOME_TEXT = 'Welcome to VoxAI, Ready to help you grow more'
+const WELCOME_TEXT = 'Welcome to VoxAI, Ready to help you explore the markets'
 
 const AIChatBot = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -175,7 +175,7 @@ const AIChatBot = () => {
                   <div>
                     <div className="font-semibold text-sm">VoxAI Assistant</div>
                     <div className="flex items-center gap-1.5 text-xs text-green-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" /> Online
+                      <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" /> Demo
                     </div>
                   </div>
                 </div>

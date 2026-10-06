@@ -1,8 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { QrCode } from 'lucide-react'
 import StoreBadges from './StoreBadges'
+import SampleDataBadge from '@/components/SampleDataBadge'
 
 const DownloadCTA = () => {
   return (
@@ -41,7 +41,7 @@ const DownloadCTA = () => {
                 <span className="gradient-text">Smarter?</span>
               </h2>
               <p className="text-xl text-gray-400 mb-8">
-                Download VoxTrade for free and start getting real-time insider trades, politician trades, and AI-powered market insights.
+                Download VoxTrade for free to follow stock news and trending tickers. Upgrade for near real-time insider trades, politician trades, and VoxAI market insights.
               </p>
 
               {/* Store badges */}
@@ -49,8 +49,14 @@ const DownloadCTA = () => {
 
               {/* QR Code */}
               <div className="flex items-center gap-4 bg-white/5 backdrop-blur-xl border border-white/10 hover:border-primary/40 transition-colors rounded-xl p-4 inline-flex">
-                <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center">
-                  <QrCode className="w-16 h-16 text-black" />
+                <div className="bg-white rounded-xl p-1.5 flex-shrink-0">
+                  <img
+                    src="/qr-app.png"
+                    alt="QR code to download VoxTrade"
+                    width={144}
+                    height={144}
+                    className="w-32 h-32 sm:w-36 sm:h-36 block"
+                  />
                 </div>
                 <div>
                   <div className="font-semibold mb-1">Scan to Download</div>
@@ -88,12 +94,13 @@ const DownloadCTA = () => {
                       <img src="/logo.svg" alt="VoxTrade" className="h-5 w-auto" />
                     </div>
 
+                    <SampleDataBadge className="mb-3" />
+
                     {/* Content */}
                     <div className="space-y-3">
                       <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3">
                         <div className="text-xs text-gray-400">Latest Alert</div>
                         <div className="text-sm font-medium mt-1">Tim Cook bought $8.2M AAPL</div>
-                        <div className="text-primary text-xs mt-1">2 hours ago</div>
                       </div>
 
                       <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3">

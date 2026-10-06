@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion'
 import {
-  TrendingUp,
   ArrowRight,
   FileText,
   Clock,
@@ -16,29 +15,29 @@ import {
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import SampleDataBadge from '@/components/SampleDataBadge'
 
 export default function InsiderTradesPage() {
   const sampleTrades = [
-    { ticker: 'NVDA', insider: 'Jensen Huang', role: 'CEO', type: 'Sell', shares: '120,000', value: '$15.2M', date: '2h ago' },
-    { ticker: 'TSLA', insider: 'Elon Musk', role: 'CEO', type: 'Buy', shares: '85,000', value: '$22.4M', date: '6h ago' },
-    { ticker: 'META', insider: 'Mark Zuckerberg', role: 'CEO', type: 'Sell', shares: '45,000', value: '$23.1M', date: '1d ago' },
-    { ticker: 'AAPL', insider: 'Tim Cook', role: 'CEO', type: 'Sell', shares: '32,000', value: '$5.9M', date: '2d ago' },
+    { ticker: 'NVDA', insider: 'Jensen Huang', role: 'CEO', type: 'Sell', shares: '120,000', value: '$15.2M', date: 'Example' },
+    { ticker: 'TSLA', insider: 'Elon Musk', role: 'CEO', type: 'Buy', shares: '85,000', value: '$22.4M', date: 'Example' },
+    { ticker: 'META', insider: 'Mark Zuckerberg', role: 'CEO', type: 'Sell', shares: '45,000', value: '$23.1M', date: 'Example' },
+    { ticker: 'AAPL', insider: 'Tim Cook', role: 'CEO', type: 'Sell', shares: '32,000', value: '$5.9M', date: 'Example' },
   ]
 
   const benefits = [
-    { icon: Clock, title: 'Real-Time Alerts', desc: 'Form 4 filings parsed within 60 seconds of being filed with the SEC.' },
+    { icon: Clock, title: 'Near Real-Time Alerts', desc: 'Form 4 filings parsed as soon as filings are available from the SEC.' },
     { icon: Filter, title: 'Smart Filtering', desc: 'Filter by sector, transaction size, role (CEO, CFO, Director), or specific tickers.' },
     { icon: Eye, title: 'Cluster Detection', desc: 'Automatic flagging when multiple insiders at the same company trade in the same direction.' },
     { icon: FileText, title: 'Full Filing Context', desc: 'See the original Form 4 filing, transaction history, and pricing context.' },
     { icon: Bell, title: 'Custom Watchlists', desc: 'Get notified only when insiders at companies you care about make a move.' },
-    { icon: TrendingUp, title: 'Historical Performance', desc: 'See how well each insider\'s past trades have performed against the S&P 500.' },
   ]
 
   const howItWorks = [
     { step: '01', title: 'SEC Form 4 Filed', desc: 'Insiders are legally required to disclose trades within 2 business days.' },
-    { step: '02', title: 'VoxTrade Parses', desc: 'Our system ingests the filing within 60 seconds of submission.' },
+    { step: '02', title: 'VoxTrade Parses', desc: 'Our system ingests the filing as soon as it is available.' },
     { step: '03', title: 'Alert Sent', desc: 'You get a push notification with full transaction context.' },
-    { step: '04', title: 'You Decide', desc: 'Review, analyze, and decide whether to act on the signal.' },
+    { step: '04', title: 'You Decide', desc: 'Review the filing details and make your own decisions.' },
   ]
 
   return (
@@ -56,13 +55,13 @@ export default function InsiderTradesPage() {
             >
               <span className="text-primary text-sm font-semibold uppercase tracking-wider">Insider Trades</span>
               <h1 className="text-5xl md:text-6xl font-bold mt-4 mb-6">
-                Follow the
+                Track Insider
                 <br />
-                <span className="gradient-text">Smart Money</span>
+                <span className="gradient-text">Trading Activity</span>
               </h1>
               <p className="text-xl text-gray-400 mb-8">
-                Track every Form 4 filing in real time. When CEOs, CFOs, and directors buy or sell their own
-                company&apos;s stock, you&apos;ll know within 60 seconds.
+                Track Form 4 filings in near real-time. When CEOs, CFOs, and directors buy or sell their own
+                company&apos;s stock, you&apos;ll see it as soon as filings are available.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/download" className="btn-primary inline-flex items-center justify-center gap-2">
@@ -81,10 +80,10 @@ export default function InsiderTradesPage() {
             >
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                  <span className="text-sm font-medium">Live Feed</span>
+                  <div className="w-2 h-2 rounded-full bg-primary" />
+                  <span className="text-sm font-medium">Example</span>
                 </div>
-                <span className="text-xs text-gray-500">Updated just now</span>
+                <SampleDataBadge />
               </div>
               <div className="space-y-3">
                 {sampleTrades.map((t, i) => (
@@ -161,7 +160,7 @@ export default function InsiderTradesPage() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl font-bold mb-4">How It Works</h2>
-            <p className="text-xl text-gray-400">From SEC filing to your phone in under a minute.</p>
+            <p className="text-xl text-gray-400">From SEC filing to your phone in near real-time.</p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -192,9 +191,9 @@ export default function InsiderTradesPage() {
             viewport={{ once: true }}
             className="card max-w-4xl mx-auto text-center bg-gradient-to-br from-primary/10 to-transparent border-primary/30"
           >
-            <h2 className="text-4xl font-bold mb-6">Stop missing the signals.</h2>
+            <h2 className="text-4xl font-bold mb-6">Stay on top of insider filings.</h2>
             <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
-              Get insider trade alerts free, forever. Premium plans unlock historical analytics and custom screeners.
+              Insider Trades is included in the Standard plan ($19.99/month).
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/download" className="btn-primary inline-flex items-center justify-center gap-2">
@@ -205,8 +204,8 @@ export default function InsiderTradesPage() {
               </Link>
             </div>
             <div className="flex items-center justify-center gap-6 mt-8 text-sm text-gray-500">
-              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Free forever plan</span>
-              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> No credit card</span>
+              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Included in Standard</span>
+              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Free plan available</span>
             </div>
           </motion.div>
         </div>

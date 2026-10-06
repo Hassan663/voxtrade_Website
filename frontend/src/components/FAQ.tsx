@@ -10,11 +10,11 @@ const FAQ = () => {
   const faqs = [
     {
       question: 'What is VoxTrade?',
-      answer: 'VoxTrade is a mobile app that provides retail investors with real-time insider trades, politician trades, trending stocks, AI-powered market insights, and more. It helps you make smarter investment decisions by following the "smart money."',
+      answer: 'VoxTrade is a mobile app that provides retail investors with near real-time insider trades, politician trades, trending stocks, AI-powered market insights, and more.',
     },
     {
       question: 'How does insider trading tracking work?',
-      answer: 'We monitor SEC Form 4 filings in real-time. When company executives (CEOs, CFOs, directors, etc.) buy or sell their company\'s stock, they must report it to the SEC. We process these filings and alert you within hours of submission.',
+      answer: 'We monitor SEC Form 4 filings in near real-time. When company executives (CEOs, CFOs, directors, etc.) buy or sell their company\'s stock, they must report it to the SEC. We process these filings and make them available in the app as soon as filings are available.',
     },
     {
       question: 'Is politician trade tracking legal?',
@@ -26,11 +26,11 @@ const FAQ = () => {
     },
     {
       question: 'Is VoxTrade free?',
-      answer: 'Yes! VoxTrade has a free tier that includes market news, trending tickers, and the Trump Tracker. For advanced features like insider trades, politician trades, and VoxAI, you can upgrade to Standard ($19/month) or Pro ($39/month).',
+      answer: 'Yes! VoxTrade has a free tier that includes Stock News, Trending Tickers, Trump Tracker, Basic Market Data, and a Personal Watchlist. Standard ($19.99/month) adds Insider Trades, Politician Trades, Earnings & IPO Calendar, and Push Notifications. Pro ($39.99/month) adds BioPharma Catalysts, Volatility Scanner, and VoxAI Insights.',
     },
     {
       question: 'What is VoxAI?',
-      answer: 'VoxAI is our AI-powered chatbot that answers your market questions. It combines real-time data, insider activity, social sentiment, and news to provide intelligent analysis. Available on the Pro plan.',
+      answer: 'VoxAI is our AI-powered chatbot that answers your market questions. It combines near real-time data, insider activity, social sentiment, and news to provide general market information and summaries, not personalized financial advice. Available on the Pro plan.',
     },
     {
       question: 'Can I cancel my subscription anytime?',
@@ -38,7 +38,7 @@ const FAQ = () => {
     },
     {
       question: 'Is my data secure?',
-      answer: 'Yes, we take security seriously. VoxTrade uses bank-level encryption (256-bit SSL) to protect your data. We never share your personal information with third parties, and we don\'t have access to your brokerage accounts.',
+      answer: 'We take data protection seriously, and we don\'t have access to your brokerage accounts. See our Privacy Policy for how your data is collected, used, and shared.',
     },
     {
       question: 'Do you provide financial advice?',

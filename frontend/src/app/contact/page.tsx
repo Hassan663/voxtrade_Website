@@ -54,7 +54,7 @@ export default function ContactPage() {
       icon: Mail,
       title: 'Email Us',
       value: 'brendan@voxtradeapp.com',
-      description: 'We respond within 24 hours',
+      description: 'We aim to respond within 1 business day',
     },
     {
       icon: MapPin,
@@ -65,7 +65,7 @@ export default function ContactPage() {
     {
       icon: Clock,
       title: 'Business Hours',
-      value: 'Mon - Fri, 9AM - 6PM MST',
+      value: 'Mon - Fri, 9AM - 6PM MT',
       description: 'Excluding holidays',
     },
   ]
@@ -125,8 +125,8 @@ export default function ContactPage() {
           <div className="grid lg:grid-cols-5 gap-12">
             {/* Form */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="lg:col-span-3"
             >
@@ -143,7 +143,7 @@ export default function ContactPage() {
                   </div>
                   <h3 className="text-xl font-semibold mb-2">Message Sent!</h3>
                   <p className="text-gray-400">
-                    Thank you for contacting us. We'll get back to you within 24 hours.
+                    Thank you for contacting us. We aim to respond within 1 business day.
                   </p>
                   <button
                     onClick={() => setIsSubmitted(false)}
@@ -249,19 +249,18 @@ export default function ContactPage() {
 
             {/* FAQ Quick Links */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="lg:col-span-2"
             >
               <h2 className="text-3xl font-bold mb-6">Quick Help</h2>
               <div className="space-y-4">
                 {[
-                  { q: 'How do I reset my password?', link: '/#faq' },
                   { q: 'How do I cancel my subscription?', link: '/#faq' },
                   { q: 'Is my data secure?', link: '/privacy' },
                   { q: 'What platforms are supported?', link: '/#faq' },
-                  { q: 'How do I contact support?', link: '#' },
+                  { q: 'How do I contact support?', link: 'mailto:brendan@voxtradeapp.com' },
                 ].map((item, index) => (
                   <a
                     key={index}

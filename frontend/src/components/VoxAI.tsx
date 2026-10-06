@@ -1,8 +1,9 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { BrainCircuit, Send, Brain, MessageCircle, Zap } from 'lucide-react'
+import { Send, Brain, MessageCircle, Zap } from 'lucide-react'
 import { useState } from 'react'
+import SampleDataBadge from '@/components/SampleDataBadge'
 
 const VoxAI = () => {
   const [inputValue, setInputValue] = useState('')
@@ -30,12 +31,7 @@ const VoxAI = () => {
     {
       icon: Brain,
       title: 'Market Analysis',
-      description: 'Get instant analysis on any stock, sector, or market trend.',
-    },
-    {
-      icon: BrainCircuit,
-      title: 'Trade Ideas',
-      description: 'AI-generated insights based on insider activity and sentiment.',
+      description: 'Get summaries on any stock, sector, or market trend.',
     },
     {
       icon: MessageCircle,
@@ -44,8 +40,8 @@ const VoxAI = () => {
     },
     {
       icon: Zap,
-      title: 'Real-Time Data',
-      description: 'Powered by live market data, news, and social sentiment.',
+      title: 'Near Real-Time Data',
+      description: 'Powered by market data, news, and social sentiment, updated in near real-time.',
     },
   ]
 
@@ -89,12 +85,12 @@ const VoxAI = () => {
             <span className="text-primary text-sm font-medium">Powered by AI</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4 mb-6">
-            Meet Your Personal
+            Meet Your
             <br />
-            <span className="gradient-text">AI Market Analyst</span>
+            <span className="gradient-text">AI Market Assistant</span>
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
-            VoxAI combines real-time market data, insider trades, and social sentiment to give you intelligent answers to any market question.
+            VoxAI combines near real-time market data, insider trades, and social sentiment to provide general market information and summaries.
           </p>
         </motion.div>
 
@@ -131,9 +127,10 @@ const VoxAI = () => {
                   <div className="font-semibold">VoxAI Assistant</div>
                   <div className="text-xs text-green-400 flex items-center gap-1">
                     <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                    Online
+                    Demo
                   </div>
                 </div>
+                <SampleDataBadge className="ml-auto" />
               </div>
 
               {/* Chat Messages */}

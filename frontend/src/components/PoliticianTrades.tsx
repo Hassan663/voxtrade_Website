@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { TrendingUp, TrendingDown, ArrowRight, Scale, Building } from 'lucide-react'
+import SampleDataBadge from '@/components/SampleDataBadge'
 
 const PoliticianTrades = () => {
   const trades = [
@@ -12,7 +13,7 @@ const PoliticianTrades = () => {
       ticker: 'NVDA',
       action: 'BUY',
       value: '$1M - $5M',
-      date: '3 days ago',
+      date: 'Example',
     },
     {
       name: 'Dan Crenshaw',
@@ -21,7 +22,7 @@ const PoliticianTrades = () => {
       ticker: 'MSFT',
       action: 'BUY',
       value: '$100K - $250K',
-      date: '1 week ago',
+      date: 'Example',
     },
     {
       name: 'Tommy Tuberville',
@@ -30,7 +31,7 @@ const PoliticianTrades = () => {
       ticker: 'META',
       action: 'SELL',
       value: '$250K - $500K',
-      date: '1 week ago',
+      date: 'Example',
     },
     {
       name: 'Mark Kelly',
@@ -39,7 +40,7 @@ const PoliticianTrades = () => {
       ticker: 'AAPL',
       action: 'BUY',
       value: '$50K - $100K',
-      date: '2 weeks ago',
+      date: 'Example',
     },
   ]
 
@@ -69,7 +70,10 @@ const PoliticianTrades = () => {
           >
             {/* Glow */}
             <div className="absolute inset-0 bg-blue-500/10 blur-3xl rounded-full scale-75" />
-            
+
+            <div className="relative flex justify-start mb-3">
+              <SampleDataBadge />
+            </div>
             <div className="relative space-y-4">
               {trades.map((trade, index) => (
                 <motion.div
@@ -146,14 +150,14 @@ const PoliticianTrades = () => {
           >
             <span className="text-blue-400 text-sm font-semibold uppercase tracking-wider">Politician Trades</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4 mb-6">
-              Congress Beats
+              Track Congressional
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
-                The Market
+                Stock Trades
               </span>
             </h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-400 mb-8">
-              Members of Congress consistently outperform the S&P 500. Now you can see their trades and follow their moves via STOCK Act filings.
+              Track stock trades disclosed by members of Congress under the STOCK Act, organized in one place.
             </p>
 
             {/* Info Cards */}
@@ -162,14 +166,14 @@ const PoliticianTrades = () => {
                 <Scale className="w-6 h-6 text-blue-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-semibold mb-1">STOCK Act Compliance</h4>
-                  <p className="text-gray-400 text-sm">All trades are reported under the STOCK Act within 45 days.</p>
+                  <p className="text-gray-400 text-sm">The STOCK Act requires disclosures within 45 days (late filings happen).</p>
                 </div>
               </div>
               <div className="flex items-start gap-4 bg-white/5 backdrop-blur-xl rounded-xl p-4 border border-white/10 hover:border-blue-400/40 hover:shadow-lg hover:shadow-blue-400/10 transition-all">
                 <Building className="w-6 h-6 text-blue-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-semibold mb-1">Senate & House Coverage</h4>
-                  <p className="text-gray-400 text-sm">Track all 100 Senators and 435 Representatives.</p>
+                  <p className="text-gray-400 text-sm">Covers members of the Senate and House.</p>
                 </div>
               </div>
             </div>

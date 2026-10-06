@@ -6,7 +6,6 @@ import {
   Download as DownloadIcon,
   Zap,
   Bell,
-  QrCode,
 } from 'lucide-react'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
@@ -18,12 +17,12 @@ export default function DownloadPage() {
     { platform: 'iOS', detail: 'iOS 15.0 or later · iPhone, iPad, Mac with Apple Silicon' },
     { platform: 'Android', detail: 'Android 8.0 (Oreo) or later · Phone, tablet, Chromebook' },
     { platform: 'Storage', detail: '~85 MB initial install · ~200 MB after data sync' },
-    { platform: 'Internet', detail: 'Required for real-time data · works offline for cached views' },
+    { platform: 'Internet', detail: 'Required for near real-time data · works offline for cached views' },
   ]
 
   const reasons = [
-    { icon: Zap, title: 'Real-Time Data', desc: 'SEC filings, news, and price action streamed live to your device.' },
-    { icon: Bell, title: 'Push Alerts', desc: 'Be the first to know about every market-moving signal.' },
+    { icon: Zap, title: 'Near Real-Time Data', desc: 'SEC filings, news, and price action delivered to your device in near real-time.' },
+    { icon: Bell, title: 'Push Alerts', desc: 'Push notifications for the insider trades, politician trades, and news you choose to follow.' },
   ]
 
   return (
@@ -60,21 +59,27 @@ export default function DownloadPage() {
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="card text-center bg-gradient-to-br from-primary/10 to-transparent border-primary/30"
             >
-              <div className="w-48 h-48 mx-auto bg-white rounded-2xl flex items-center justify-center mb-6">
-                <QrCode className="w-32 h-32 text-black" />
+              <div className="w-fit mx-auto bg-white rounded-2xl p-2 mb-6">
+                <img
+                  src="/qr-app.png"
+                  alt="QR code to download VoxTrade"
+                  width={160}
+                  height={160}
+                  className="w-40 h-40 block"
+                />
               </div>
               <h3 className="text-2xl font-bold mb-2">Scan to Download</h3>
               <p className="text-gray-400">Point your phone&apos;s camera at the QR code to install VoxTrade.</p>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
               <h2 className="text-4xl font-bold mb-6">Why download?</h2>
@@ -146,7 +151,7 @@ export default function DownloadPage() {
             viewport={{ once: true }}
           >
             <DownloadIcon className="w-16 h-16 text-primary mx-auto mb-6" />
-            <h2 className="text-4xl font-bold mb-6">Ready in 30 seconds.</h2>
+            <h2 className="text-4xl font-bold mb-6">Get started today.</h2>
             <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
               Download, sign up, and start tracking the smart money. Your account works across all your devices.
             </p>

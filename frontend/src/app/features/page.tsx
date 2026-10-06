@@ -7,7 +7,6 @@ import {
   Bell,
   Bot,
   BarChart3,
-  Shield,
   Newspaper,
   PieChart,
   Calendar,
@@ -24,26 +23,26 @@ export default function FeaturesPage() {
   const featureGroups = [
     {
       title: 'Smart Money Intelligence',
-      description: 'Follow the trades that move markets.',
+      description: 'Track publicly disclosed trades and statements.',
       features: [
         {
           icon: TrendingUp,
           title: 'Insider Trades',
-          description: 'Track real-time stock purchases and sales by company executives, directors, and 10% owners - sourced directly from SEC Form 4 filings.',
+          description: 'Track near real-time stock purchases and sales by company executives, directors, and 10% owners - sourced directly from SEC Form 4 filings.',
           href: '/insider-trades',
           color: 'from-green-500 to-emerald-500',
         },
         {
           icon: Users,
           title: 'Politician Trades',
-          description: 'Monitor every Congress member trade via STOCK Act filings, with party affiliation, committee membership, and trade context.',
+          description: 'Monitor Congress member trades via STOCK Act filings, with party affiliation, committee membership, and trade context.',
           href: '/politician-trades',
           color: 'from-blue-500 to-cyan-500',
         },
         {
           icon: Activity,
           title: 'Trump Tracker',
-          description: 'Get instant alerts on market-moving statements from Trump\'s Truth Social posts with sentiment analysis.',
+          description: 'Get alerts on statements from Trump\'s Truth Social posts with sentiment analysis.',
           href: '/trump-tracker',
           color: 'from-red-500 to-orange-500',
         },
@@ -56,7 +55,7 @@ export default function FeaturesPage() {
         {
           icon: Bot,
           title: 'VoxAI Assistant',
-          description: 'A personal AI market analyst trained on financial data - answers natural language questions in seconds.',
+          description: 'An AI assistant that answers natural language questions with general market information and summaries. Not personalized financial advice.',
           href: '/vox-ai',
           color: 'from-primary to-emerald-400',
         },
@@ -68,7 +67,7 @@ export default function FeaturesPage() {
         },
         {
           icon: Zap,
-          title: 'Real-Time Signals',
+          title: 'Near Real-Time Signals',
           description: 'Momentum signals computed from order flow, social sentiment, and unusual options activity.',
           color: 'from-purple-500 to-pink-500',
         },
@@ -87,13 +86,13 @@ export default function FeaturesPage() {
         {
           icon: Newspaper,
           title: 'Market News',
-          description: 'Aggregated, filtered news from Bloomberg, Reuters, and 50+ trusted sources, ranked by relevance.',
+          description: 'Aggregated, filtered news from trusted financial news sources, ranked by relevance.',
           color: 'from-indigo-500 to-violet-500',
         },
         {
           icon: Calendar,
           title: 'Earnings & IPO Calendar',
-          description: 'Track every earnings report, IPO date, and macro event so you\'re always ahead.',
+          description: 'Track earnings reports, IPO dates, and macro events.',
           color: 'from-teal-500 to-cyan-500',
         },
         {
@@ -105,26 +104,14 @@ export default function FeaturesPage() {
         {
           icon: Activity,
           title: 'Volatility Scanner',
-          description: 'Identify unusual volume, top gainers and losers, and the most active names in real time.',
+          description: 'Identify unusual volume, top gainers and losers, and the most active names in near real-time.',
           color: 'from-orange-500 to-red-500',
         },
         {
           icon: Star,
           title: 'Watchlists',
-          description: 'Build unlimited watchlists with custom alerts, notes, and instant cross-device sync.',
+          description: 'Build a personal watchlist to keep track of the stocks you follow.',
           color: 'from-amber-500 to-yellow-500',
-        },
-      ],
-    },
-    {
-      title: 'Security & Trust',
-      description: 'Your data is safe with us.',
-      features: [
-        {
-          icon: Shield,
-          title: 'Bank-Level Security',
-          description: 'AES-256 encryption at rest, TLS 1.3 in transit, and zero-knowledge architecture.',
-          color: 'from-gray-500 to-slate-500',
         },
       ],
     },
@@ -150,7 +137,7 @@ export default function FeaturesPage() {
               <span className="gradient-text">Trade Smarter</span>
             </h1>
             <p className="text-xl text-gray-400">
-              Twelve powerful tools, one app. The complete edge for retail investors who want to trade like the pros.
+              Twelve tools, one app. Market information and tracking for retail investors.
             </p>
           </motion.div>
         </div>

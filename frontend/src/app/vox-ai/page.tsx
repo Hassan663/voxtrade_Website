@@ -15,22 +15,21 @@ import {
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import SampleDataBadge from '@/components/SampleDataBadge'
 
 export default function VoxAIPage() {
   const sampleConversation = [
     { role: 'user', content: 'What’s driving NVDA today?' },
     { role: 'ai', content: 'NVDA is up 3.2% today on three catalysts: (1) Morgan Stanley raised its price target to $180, (2) reports of a $5B AI infrastructure deal with Saudi Arabia, and (3) bullish options flow with calls outpacing puts 4:1.' },
     { role: 'user', content: 'Any insider activity?' },
-    { role: 'ai', content: 'Jensen Huang sold 120,000 shares ($15.2M) two hours ago - but this is part of his pre-scheduled 10b5-1 plan filed last quarter, so it’s not a directional signal.' },
+    { role: 'ai', content: 'Jensen Huang sold 120,000 shares ($15.2M) - but this is part of his pre-scheduled 10b5-1 plan filed last quarter, so it’s not a directional signal.' },
   ]
 
   const useCases = [
     { icon: TrendingUp, title: 'Stock Analysis', desc: 'Ask about any ticker. Get fundamentals, recent news, technicals, and analyst ratings in one answer.' },
     { icon: Brain, title: 'Market Context', desc: 'Why is the market moving? VoxAI synthesizes news, flows, and macro into a clear narrative.' },
-    { icon: Sparkles, title: 'Trade Ideas', desc: 'Generate trade ideas based on insider buying clusters, unusual options activity, or earnings setups.' },
     { icon: MessageSquare, title: 'Plain English', desc: 'No jargon required. Ask the way you actually think - VoxAI handles the translation.' },
-    { icon: Zap, title: 'Real-Time Data', desc: 'Connected to live prices, filings, and news. Answers reflect what’s happening right now.' },
-    { icon: Bot, title: 'Personalized', desc: 'Learns your watchlist, risk preferences, and style to give you better answers over time.' },
+    { icon: Zap, title: 'Near Real-Time Data', desc: 'Connected to market prices, filings, and news, updated in near real-time.' },
   ]
 
   const examples = [
@@ -59,17 +58,20 @@ export default function VoxAIPage() {
                 <Sparkles className="w-4 h-4" /> VoxAI
               </span>
               <h1 className="text-5xl md:text-6xl font-bold mt-4 mb-6">
-                Your Personal
+                Your AI
                 <br />
-                <span className="gradient-text">Market Analyst</span>
+                <span className="gradient-text">Market Assistant</span>
               </h1>
-              <p className="text-xl text-gray-400 mb-8">
-                Ask anything about the market in plain English. VoxAI synthesizes news, filings,
-                price action, and insider data into clear, actionable answers.
+              <p className="text-xl text-gray-400 mb-4">
+                Ask anything about the market in plain English. VoxAI summarizes news, filings,
+                price action, and insider data into general market information.
+              </p>
+              <p className="text-sm text-gray-500 mb-8">
+                VoxAI provides general market information, not personalized financial advice.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/download" className="btn-primary inline-flex items-center justify-center gap-2">
-                  Try VoxAI Free <ArrowRight className="w-4 h-4" />
+                  Get VoxAI <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link href="/features" className="btn-secondary inline-flex items-center justify-center">
                   See All Features
@@ -89,9 +91,10 @@ export default function VoxAIPage() {
                 <div>
                   <div className="font-semibold">VoxAI</div>
                   <div className="text-xs text-primary flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" /> Online
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" /> Demo
                   </div>
                 </div>
+                <SampleDataBadge className="ml-auto" />
               </div>
               <div className="space-y-3 mb-4">
                 {sampleConversation.map((m, i) => (
@@ -131,7 +134,7 @@ export default function VoxAIPage() {
             className="text-center mb-12"
           >
             <h2 className="text-4xl font-bold mb-4">Ask Anything</h2>
-            <p className="text-xl text-gray-400">Real questions VoxAI answers in seconds.</p>
+            <p className="text-xl text-gray-400">Example questions you can ask VoxAI.</p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
@@ -202,14 +205,13 @@ export default function VoxAIPage() {
           >
             <h2 className="text-4xl font-bold mb-6">Talk to the market.</h2>
             <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
-              VoxAI is included free with every VoxTrade account. No usage limits on the free plan.
+              VoxAI Insights is included in the Pro plan ($39.99/month).
             </p>
             <Link href="/download" className="btn-primary inline-flex items-center justify-center gap-2">
-              Get VoxAI Free <ArrowRight className="w-4 h-4" />
+              Get VoxAI <ArrowRight className="w-4 h-4" />
             </Link>
             <div className="flex items-center justify-center gap-6 mt-8 text-sm text-gray-500">
-              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Unlimited questions</span>
-              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Real-time data</span>
+              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Near real-time data</span>
             </div>
           </motion.div>
         </div>

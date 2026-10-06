@@ -7,7 +7,6 @@ import {
   Bell, 
   BrainCircuit,
   BarChart3, 
-  Shield,
   Newspaper,
   PieChart,
   Calendar,
@@ -20,19 +19,19 @@ const Features = () => {
     {
       icon: TrendingUp,
       title: 'Insider Trades',
-      description: 'Track real-time stock purchases and sales by company executives and board members.',
+      description: 'Track near real-time stock purchases and sales by company executives and board members.',
       color: 'from-green-500 to-emerald-500',
     },
     {
       icon: Users,
       title: 'Politician Trades',
-      description: 'Monitor Congress members\' stock trades via STOCK Act filings before the market reacts.',
+      description: 'Monitor Congress members\' stock trades via STOCK Act filings, as soon as disclosures are filed.',
       color: 'from-blue-500 to-cyan-500',
     },
     {
       icon: Activity,
       title: 'Trump Tracker',
-      description: 'Get instant alerts on market-moving statements from Trump\'s Truth Social posts.',
+      description: 'Get alerts on statements from Trump\'s Truth Social posts.',
       color: 'from-red-500 to-orange-500',
     },
     {
@@ -44,7 +43,7 @@ const Features = () => {
     {
       icon: BrainCircuit,
       title: 'VoxAI Assistant',
-      description: 'Your personal AI-powered market analyst that answers questions and provides insights.',
+      description: 'An AI assistant that answers market questions with general information and summaries.',
       color: 'from-primary to-emerald-400',
     },
     {
@@ -56,7 +55,7 @@ const Features = () => {
     {
       icon: Newspaper,
       title: 'Market News',
-      description: 'Real-time aggregated news from trusted sources, filtered by relevance.',
+      description: 'Near real-time aggregated news from trusted sources, filtered by relevance.',
       color: 'from-indigo-500 to-violet-500',
     },
     {
@@ -80,14 +79,8 @@ const Features = () => {
     {
       icon: Star,
       title: 'Watchlist',
-      description: 'Create and track your favorite stocks with real-time updates in one place.',
+      description: 'Create and track your favorite stocks with near real-time updates in one place.',
       color: 'from-amber-500 to-yellow-500',
-    },
-    {
-      icon: Shield,
-      title: 'Bank-Level Security',
-      description: 'Your data is encrypted and protected with enterprise-grade security.',
-      color: 'from-gray-500 to-slate-500',
     },
   ]
 
@@ -123,7 +116,7 @@ const Features = () => {
             <span className="gradient-text">Trade Smarter</span>
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
-            Powerful tools and real-time data that give retail investors the same edge as Wall Street professionals.
+            Market information and tracking tools with near real-time data, built for retail investors.
           </p>
         </motion.div>
 

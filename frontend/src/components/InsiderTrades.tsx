@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { TrendingUp, TrendingDown, ArrowRight, Shield, Clock, Filter } from 'lucide-react'
+import SampleDataBadge from '@/components/SampleDataBadge'
 
 const InsiderTrades = () => {
   const trades = [
@@ -13,7 +14,7 @@ const InsiderTrades = () => {
       action: 'BUY',
       shares: '50,000',
       value: '$8.2M',
-      date: '2 hours ago',
+      date: 'Example',
     },
     {
       name: 'Jensen Huang',
@@ -23,7 +24,7 @@ const InsiderTrades = () => {
       action: 'SELL',
       shares: '25,000',
       value: '$22.5M',
-      date: '5 hours ago',
+      date: 'Example',
     },
     {
       name: 'Satya Nadella',
@@ -33,7 +34,7 @@ const InsiderTrades = () => {
       action: 'BUY',
       shares: '10,000',
       value: '$4.1M',
-      date: '1 day ago',
+      date: 'Example',
     },
     {
       name: 'Mark Zuckerberg',
@@ -43,15 +44,15 @@ const InsiderTrades = () => {
       action: 'SELL',
       shares: '100,000',
       value: '$48.7M',
-      date: '2 days ago',
+      date: 'Example',
     },
   ]
 
   const benefits = [
     {
       icon: Clock,
-      title: 'Real-Time Data',
-      description: 'Get insider trade filings within hours of SEC submission.',
+      title: 'Near Real-Time Data',
+      description: 'Get insider trade filings as soon as they are available from the SEC.',
     },
     {
       icon: Filter,
@@ -91,12 +92,12 @@ const InsiderTrades = () => {
           >
             <span className="text-primary text-sm font-semibold uppercase tracking-wider">Insider Trades</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4 mb-6">
-              Follow the
+              Track Insider
               <br />
-              <span className="gradient-text">Smart Money</span>
+              <span className="gradient-text">Trading Activity</span>
             </h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-400 mb-8">
-              Company executives know their business better than anyone. Track when CEOs, CFOs, and board members buy or sell their own stock.
+              Track when CEOs, CFOs, and board members buy or sell their own stock.
             </p>
 
             {/* Benefits */}
@@ -139,7 +140,10 @@ const InsiderTrades = () => {
           >
             {/* Glow */}
             <div className="absolute inset-0 bg-primary/10 blur-3xl rounded-full scale-75" />
-            
+
+            <div className="relative flex justify-end mb-3">
+              <SampleDataBadge />
+            </div>
             <div className="relative space-y-4">
               {trades.map((trade, index) => (
                 <motion.div

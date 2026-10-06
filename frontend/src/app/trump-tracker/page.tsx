@@ -10,30 +10,30 @@ import {
   Bell,
   Brain,
   CheckCircle2,
-  AlertTriangle,
 } from 'lucide-react'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import SampleDataBadge from '@/components/SampleDataBadge'
 
 export default function TrumpTrackerPage() {
   const samplePosts = [
     {
-      time: '12 min ago',
+      time: 'Example',
       content: 'Tariffs on China will be increased by 25% effective immediately. Big Tech better take notice!',
       sentiment: 'Negative',
       affected: ['AAPL', 'NVDA', 'TSLA'],
       impact: '-2.4%',
     },
     {
-      time: '2h ago',
+      time: 'Example',
       content: 'Just signed the largest infrastructure bill in American history. Construction stocks to the moon!',
       sentiment: 'Positive',
       affected: ['CAT', 'URI', 'VMC'],
       impact: '+4.1%',
     },
     {
-      time: '5h ago',
+      time: 'Example',
       content: 'Pharma companies need to lower prices NOW. Will be signing executive order tomorrow.',
       sentiment: 'Negative',
       affected: ['PFE', 'MRK', 'JNJ'],
@@ -42,12 +42,11 @@ export default function TrumpTrackerPage() {
   ]
 
   const features = [
-    { icon: Zap, title: 'Sub-Second Detection', desc: 'New Truth Social posts detected within 1 second of being posted.' },
-    { icon: Brain, title: 'AI Sentiment Analysis', desc: 'Each post is analyzed for market impact using a model trained on years of presidential statements.' },
-    { icon: TrendingUp, title: 'Affected Tickers', desc: 'See which stocks and sectors a post is most likely to move, before the market reacts.' },
-    { icon: Bell, title: 'Instant Push Alerts', desc: 'Wake up to a notification the moment a market-moving statement drops.' },
+    { icon: Zap, title: 'Near Real-Time Updates', desc: 'New Truth Social posts appear in the app in near real-time.' },
+    { icon: Brain, title: 'AI Sentiment Analysis', desc: 'Each post is tagged with an AI-generated sentiment label.' },
+    { icon: TrendingUp, title: 'Affected Tickers', desc: 'See the stocks and sectors related to a post.' },
+    { icon: Bell, title: 'Push Alerts', desc: 'Get a notification when a new market-related statement is posted.' },
     { icon: MessageCircle, title: 'Full Post Archive', desc: 'Searchable history of every post with attached price impact data.' },
-    { icon: AlertTriangle, title: 'Volatility Warnings', desc: 'Alerts ramp up when posts are likely to cause unusual market volatility.' },
   ]
 
   return (
@@ -72,12 +71,12 @@ export default function TrumpTrackerPage() {
                 <span className="gradient-text">Every Move.</span>
               </h1>
               <p className="text-xl text-gray-400 mb-8">
-                One Truth Social post can move billions. VoxTrade detects them in under a second,
-                analyzes market impact with AI, and tells you exactly which tickers to watch.
+                Trump Tracker collects Trump&apos;s posts and statements and shows related market news in
+                near real-time.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/download" className="btn-primary inline-flex items-center justify-center gap-2">
-                  Get Alerts Free <ArrowRight className="w-4 h-4" />
+                  Get Trump Tracker Free <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link href="/features" className="btn-secondary inline-flex items-center justify-center">
                   See All Features
@@ -91,10 +90,7 @@ export default function TrumpTrackerPage() {
               className="card"
             >
               <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                  <span className="text-sm font-medium">Live Tracker</span>
-                </div>
+                <SampleDataBadge />
                 <span className="text-xs text-gray-500">Truth Social</span>
               </div>
               <div className="space-y-4">
@@ -143,7 +139,7 @@ export default function TrumpTrackerPage() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl font-bold mb-4">How Trump Tracker Works</h2>
-            <p className="text-xl text-gray-400">Built specifically for the speed of political market signals.</p>
+            <p className="text-xl text-gray-400">Built to follow political statements and related market news.</p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -178,16 +174,16 @@ export default function TrumpTrackerPage() {
             viewport={{ once: true }}
             className="card max-w-4xl mx-auto text-center bg-gradient-to-br from-red-500/10 via-orange-500/5 to-transparent border-red-500/20"
           >
-            <h2 className="text-4xl font-bold mb-6">Don&apos;t miss the next move.</h2>
+            <h2 className="text-4xl font-bold mb-6">Stay on top of the news.</h2>
             <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
-              Markets move in seconds. Get the alert before everyone else does.
+              Follow Trump&apos;s posts and related market news in near real-time.
             </p>
             <Link href="/download" className="btn-primary inline-flex items-center justify-center gap-2">
-              Enable Alerts Free <ArrowRight className="w-4 h-4" />
+              Get Trump Tracker Free <ArrowRight className="w-4 h-4" />
             </Link>
             <div className="flex items-center justify-center gap-6 mt-8 text-sm text-gray-500">
               <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Free forever</span>
-              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Sub-second alerts</span>
+              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Near real-time updates</span>
             </div>
           </motion.div>
         </div>

@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Target, Users, Shield, Zap, Award, Globe } from 'lucide-react'
+import { Target, Users, Shield, Zap, Globe } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
@@ -25,7 +25,7 @@ export default function AboutPage() {
     {
       icon: Zap,
       title: 'Innovation',
-      description: 'We leverage AI and real-time data processing to deliver insights faster than anyone.',
+      description: 'We use AI and near real-time data processing to deliver market insights.',
     },
   ]
 
@@ -90,7 +90,7 @@ export default function AboutPage() {
                 <p>
                   We built VoxTrade to change that. Our platform aggregates data from the 
                   SEC, congressional disclosures, social media, and news sources, then 
-                  delivers it to your phone in real-time with AI-powered insights.
+                  delivers it to your phone in near real-time with AI-powered insights.
                 </p>
                 <p>
                   Today, VoxTrade serves a growing community of traders who use our platform to 
@@ -100,8 +100,8 @@ export default function AboutPage() {
             </motion.div>
             
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="relative"
             >
@@ -109,9 +109,7 @@ export default function AboutPage() {
                 <div className="grid grid-cols-2 gap-6">
                   {[
                     { icon: Globe, label: 'Global Coverage' },
-                    { icon: Zap, label: 'Real-Time Data' },
-                    { icon: Shield, label: 'SEC Compliant' },
-                    { icon: Award, label: 'Top Rated App' },
+                    { icon: Zap, label: 'Near Real-Time Data' },
                   ].map((item, index) => (
                     <div key={item.label} className="text-center">
                       <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/30 flex items-center justify-center mx-auto mb-3">
@@ -173,7 +171,7 @@ export default function AboutPage() {
           >
             <h2 className="text-4xl font-bold mb-6">Ready to Join Us?</h2>
             <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
-              Download VoxTrade today and start trading with the same intelligence as the pros.
+              Download VoxTrade today to track insider trades, politician trades, and market news in one app.
             </p>
             <a href="/#download" className="btn-primary inline-flex items-center gap-2">
               Download Free

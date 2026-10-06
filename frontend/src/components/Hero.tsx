@@ -511,7 +511,7 @@ const Hero = () => {
   }, [])
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-black py-24 lg:py-16">
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-black py-24 lg:py-16 px-4 md:px-8">
       <AnimatedBackground variant="hero" showParticles showGrid />
 
       <div className="container-custom relative z-10 w-full">
@@ -542,7 +542,7 @@ const Hero = () => {
 
             {/* Tagline */}
             <p className="text-base sm:text-lg text-gray-400 mb-8 sm:mb-10 leading-relaxed max-w-md">
-              The same edge as Wall Street - distilled into a single app.
+              Insider trades, politician trades, and market news - in a single app.
             </p>
 
             {/* CTAs */}
@@ -585,7 +585,7 @@ const Hero = () => {
               <div className="hidden lg:block">
                 <MiniBox
                   icon={TrendingUp}
-                  label="Real-time Insider Trades"
+                  label="Near Real-Time Insider Trades"
                   style={{ top: 0, left: -180, right: 'auto' }}
                   bobDuration={5}
                   delay={0.5}
@@ -616,7 +616,7 @@ const Hero = () => {
                 />
                 <MiniBox
                   icon={Bell}
-                  label="Instant Alerts"
+                  label="Push Alerts"
                   style={{ bottom: 50, left: -160, right: 'auto' }}
                   bobDuration={5.5}
                   bobOffset={2.5}

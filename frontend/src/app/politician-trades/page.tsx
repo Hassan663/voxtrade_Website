@@ -7,7 +7,6 @@ import {
   Building2,
   Shield,
   Bell,
-  TrendingUp,
   Scale,
   CheckCircle2,
   ArrowUpRight,
@@ -16,20 +15,20 @@ import {
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import SampleDataBadge from '@/components/SampleDataBadge'
 
 export default function PoliticianTradesPage() {
   const sampleTrades = [
-    { ticker: 'NVDA', name: 'Nancy Pelosi', party: 'D', state: 'CA', type: 'Buy', value: '$1M – $5M', date: '3h ago' },
-    { ticker: 'MSFT', name: 'Dan Crenshaw', party: 'R', state: 'TX', type: 'Buy', value: '$15K – $50K', date: '8h ago' },
-    { ticker: 'XOM', name: 'Tommy Tuberville', party: 'R', state: 'AL', type: 'Sell', value: '$50K – $100K', date: '1d ago' },
-    { ticker: 'GOOG', name: 'Josh Gottheimer', party: 'D', state: 'NJ', type: 'Buy', value: '$15K – $50K', date: '2d ago' },
+    { ticker: 'NVDA', name: 'Nancy Pelosi', party: 'D', state: 'CA', type: 'Buy', value: '$1M – $5M', date: 'Example' },
+    { ticker: 'MSFT', name: 'Dan Crenshaw', party: 'R', state: 'TX', type: 'Buy', value: '$15K – $50K', date: 'Example' },
+    { ticker: 'XOM', name: 'Tommy Tuberville', party: 'R', state: 'AL', type: 'Sell', value: '$50K – $100K', date: 'Example' },
+    { ticker: 'GOOG', name: 'Josh Gottheimer', party: 'D', state: 'NJ', type: 'Buy', value: '$15K – $50K', date: 'Example' },
   ]
 
   const benefits = [
-    { icon: Building2, title: 'Full Congress Coverage', desc: 'Every Senator and Representative tracked across both chambers.' },
-    { icon: Bell, title: 'STOCK Act Alerts', desc: 'Notifications within hours of new filings, not the 45-day legal grace period.' },
+    { icon: Building2, title: 'Full Congress Coverage', desc: 'Covers members of the Senate and House.' },
+    { icon: Bell, title: 'STOCK Act Alerts', desc: 'Get notified as soon as new disclosures are filed.' },
     { icon: Scale, title: 'Committee Context', desc: 'See if a politician trades stocks in industries their committee oversees.' },
-    { icon: TrendingUp, title: 'Performance Tracking', desc: 'See which politicians have actually beaten the market over time.' },
     { icon: Shield, title: 'Verified Sources', desc: 'Data sourced directly from House and Senate Periodic Transaction Reports.' },
     { icon: Users, title: 'Party & State Filters', desc: 'Filter by chamber, party, state, or specific politician with one tap.' },
   ]
@@ -54,8 +53,8 @@ export default function PoliticianTradesPage() {
                 <span className="gradient-text">Congress Trades</span>
               </h1>
               <p className="text-xl text-gray-400 mb-8">
-                Members of Congress hear things you don&apos;t. Track every disclosed stock trade
-                from every member of Congress - sourced directly from STOCK Act filings.
+                Track stock trades disclosed by members of Congress, sourced directly from
+                STOCK Act filings.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/download" className="btn-primary inline-flex items-center justify-center gap-2">
@@ -74,10 +73,10 @@ export default function PoliticianTradesPage() {
             >
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                  <span className="text-sm font-medium">Recent Disclosures</span>
+                  <div className="w-2 h-2 rounded-full bg-primary" />
+                  <span className="text-sm font-medium">Example Disclosures</span>
                 </div>
-                <span className="text-xs text-gray-500">Updated just now</span>
+                <SampleDataBadge />
               </div>
               <div className="space-y-3">
                 {sampleTrades.map((t, i) => (
@@ -123,16 +122,16 @@ export default function PoliticianTradesPage() {
             <h2 className="text-4xl font-bold mb-6">Why Track Politicians?</h2>
             <div className="space-y-4 text-gray-400">
               <p>
-                Members of Congress sit on briefings about defense contracts, healthcare legislation,
-                pending tariffs, and major regulatory shifts - months before the public sees them.
+                Members of Congress are required to publicly disclose their stock trades under the
+                STOCK Act.
               </p>
               <p>
-                The STOCK Act of 2012 requires them to disclose stock trades within 45 days, but
-                enforcement is loose and the disclosures are buried in thousands of pages of PDFs.
+                The STOCK Act of 2012 requires disclosures within 45 days (late filings happen), and
+                the disclosures are spread across many separate PDF filings.
               </p>
               <p>
-                VoxTrade parses every filing the moment it&apos;s public, surfacing the trades that
-                matter and connecting them to committee assignments and pending legislation.
+                VoxTrade parses filings as soon as disclosures are filed and organizes the trades in
+                one place, alongside committee assignments.
               </p>
             </div>
           </motion.div>
@@ -182,16 +181,16 @@ export default function PoliticianTradesPage() {
             viewport={{ once: true }}
             className="card max-w-4xl mx-auto text-center bg-gradient-to-br from-primary/10 to-transparent border-primary/30"
           >
-            <h2 className="text-4xl font-bold mb-6">Trade with the same intel.</h2>
+            <h2 className="text-4xl font-bold mb-6">Stay informed on Congressional trades.</h2>
             <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
-              Get notified the moment a Congress member files a trade. Free, forever.
+              Get notified as soon as disclosures are filed. Politician Trades is included in the Standard plan ($19.99/month).
             </p>
             <Link href="/download" className="btn-primary inline-flex items-center justify-center gap-2">
               Download VoxTrade <ArrowRight className="w-4 h-4" />
             </Link>
             <div className="flex items-center justify-center gap-6 mt-8 text-sm text-gray-500">
-              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Free forever plan</span>
-              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Every Congress member</span>
+              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Included in Standard</span>
+              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Senate &amp; House coverage</span>
             </div>
           </motion.div>
         </div>
