@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, TrendingUp, Users, Activity, Bot } from 'lucide-react'
+import { Menu, X, TrendingUp, Users, Megaphone, Bot, Bell, Zap, Flame, Newspaper, CalendarDays, Activity } from 'lucide-react'
 import Link from 'next/link'
 
 const Navbar = () => {
@@ -18,11 +18,32 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const productLinks = [
-    { name: 'Insider Trades', href: '/insider-trades', icon: TrendingUp, desc: 'Real-time SEC Form 4 alerts' },
-    { name: 'Politician Trades', href: '/politician-trades', icon: Users, desc: 'STOCK Act filings, every member' },
-    { name: 'Trump Tracker', href: '/trump-tracker', icon: Activity, desc: 'Truth Social market signals' },
-    { name: 'VoxAI', href: '/vox-ai', icon: Bot, desc: 'Your personal AI analyst' },
+  const productGroups = [
+    {
+      title: 'Insider Intelligence',
+      items: [
+        { name: 'Insider Trades', href: '/insider-trades', icon: TrendingUp, desc: 'Real-time insider trades' },
+        { name: 'Politician Trades', href: '/politician-trades', icon: Users, desc: 'Congress member trades with party & committee info' },
+        { name: 'Trump Tracker', href: '/trump-tracker', icon: Megaphone, desc: 'AI sentiment analysis on Truth Social posts' },
+      ],
+    },
+    {
+      title: 'AI-Powered Features',
+      items: [
+        { name: 'VoxAI Assistant', href: '/vox-ai', icon: Bot, desc: 'Personal AI analyst for market questions' },
+        { name: 'Smart Alerts', href: '/features', icon: Bell, desc: 'Custom notifications for trades, news & earnings' },
+        { name: 'Real-Time Signals', href: '/features', icon: Zap, desc: 'Momentum from order flow, sentiment & options' },
+      ],
+    },
+    {
+      title: 'Market Data',
+      items: [
+        { name: 'Trending Stocks', href: '/features', icon: Flame, desc: 'Trending on Reddit, Twitter & StockTwits' },
+        { name: 'Market News', href: '/features', icon: Newspaper, desc: 'Aggregated from trusted financial news sources' },
+        { name: 'Earnings & IPO Calendar', href: '/features', icon: CalendarDays, desc: 'With macro events' },
+        { name: 'Volatility Scanner', href: '/features', icon: Activity, desc: 'Scan for unusual market activity' },
+      ],
+    },
   ]
 
   const navLinks = [
@@ -41,7 +62,7 @@ const Navbar = () => {
           isScrolled ? 'glass py-4' : 'bg-transparent py-6'
         }`}
       >
-        <div className="container-custom flex items-center justify-between">
+        <div className="container-custom relative flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3">
             <div className="w-10 h-10 flex items-center justify-center">
@@ -75,10 +96,10 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {/* Products Dropdown */}
+          <div className="hidden md:flex items-center gap-8 self-stretch">
+            {/* Products Mega-menu (panel is positioned against the nav container so it stays centered on-screen) */}
             <div
-              className="relative"
+              className="flex items-center self-stretch"
               onMouseEnter={() => setIsProductsOpen(true)}
               onMouseLeave={() => setIsProductsOpen(false)}
             >
@@ -100,30 +121,44 @@ const Navbar = () => {
               </button>
               <AnimatePresence>
                 {isProductsOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-80"
-                  >
-                    <div className="glass-strong rounded-2xl p-2 shadow-2xl" style={{ boxShadow: '0 20px 60px -10px rgba(0, 255, 200, 0.2), 0 0 40px rgba(139, 92, 246, 0.1)' }}>
-                      {productLinks.map((p) => (
-                        <Link
-                          key={p.name}
-                          href={p.href}
-                          className="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-all group"
-                        >
-                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 border border-primary/30 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                            <p.icon className="w-5 h-5 text-primary" />
-                          </div>
-                          <div>
-                            <div className="font-semibold text-sm group-hover:text-primary transition-colors">{p.name}</div>
-                            <div className="text-xs text-gray-400">{p.desc}</div>
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  </motion.div>
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[min(60rem,calc(100vw-2rem))]">
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 10 }}
+                    >
+                      <div
+                        className="glass-strong rounded-2xl p-4 lg:p-5 shadow-2xl max-h-[calc(100vh-8rem)] overflow-y-auto"
+                        style={{ boxShadow: '0 20px 60px -10px rgba(0, 255, 200, 0.2), 0 0 40px rgba(139, 92, 246, 0.1)' }}
+                      >
+                        <div className="grid grid-cols-3 gap-2 lg:gap-4">
+                          {productGroups.map((group) => (
+                            <div key={group.title} className="min-w-0">
+                              <div className="px-3 pb-2 mb-1 text-[11px] uppercase tracking-wider font-semibold text-primary/80 border-b border-white/5">
+                                {group.title}
+                              </div>
+                              {group.items.map((p) => (
+                                <Link
+                                  key={p.name}
+                                  href={p.href}
+                                  onClick={() => setIsProductsOpen(false)}
+                                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-white/5 transition-all group"
+                                >
+                                  <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 border border-primary/30 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                                    <p.icon className="w-5 h-5 text-primary" />
+                                  </div>
+                                  <div className="min-w-0">
+                                    <div className="font-semibold text-sm group-hover:text-primary transition-colors">{p.name}</div>
+                                    <div className="text-xs text-gray-400 leading-snug">{p.desc}</div>
+                                  </div>
+                                </Link>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </motion.div>
+                  </div>
                 )}
               </AnimatePresence>
             </div>
@@ -166,25 +201,30 @@ const Navbar = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 bg-black/95 pt-24 px-6 md:hidden overflow-y-auto"
+            className="fixed inset-0 z-40 bg-black/95 pt-24 pb-10 px-6 md:hidden overflow-y-auto overscroll-contain"
           >
             <div className="flex flex-col gap-2">
               <div className="text-xs uppercase tracking-wider text-gray-500 font-semibold mt-2 mb-1">Products</div>
-              {productLinks.map((p) => (
-                <Link
-                  key={p.name}
-                  href={p.href}
-                  className="flex items-center gap-3 p-3 rounded-xl hover:bg-dark-300 transition-colors"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center flex-shrink-0">
-                    <p.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <div className="font-semibold">{p.name}</div>
-                    <div className="text-xs text-gray-400">{p.desc}</div>
-                  </div>
-                </Link>
+              {productGroups.map((group) => (
+                <div key={group.title} className="mb-2">
+                  <div className="text-[11px] uppercase tracking-wider text-primary/80 font-semibold px-3 pt-2 pb-1">{group.title}</div>
+                  {group.items.map((p) => (
+                    <Link
+                      key={p.name}
+                      href={p.href}
+                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-dark-300 transition-colors"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center flex-shrink-0">
+                        <p.icon className="w-5 h-5 text-primary" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="font-semibold">{p.name}</div>
+                        <div className="text-xs text-gray-400">{p.desc}</div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
               ))}
 
               <div className="text-xs uppercase tracking-wider text-gray-500 font-semibold mt-6 mb-1">Company</div>
