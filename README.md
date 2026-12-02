@@ -1,172 +1,85 @@
 # VoxTrade Website
 
-A comprehensive Next.js frontend and Node.js backend for the VoxTrade mobile trading app marketing website.
+Marketing website for **VoxTrade**, a mobile trading-intelligence app (insider trades, politician trades, Trump Tracker, VoxAI). Client/owner: VoxTrade.
 
-## 🚀 Features
+- **Live site:** https://www.voxtradeapp.com
+- **Repository:** https://github.com/Hassan663/voxtrade_Website (branch `main`)
 
-### Frontend (Next.js 14)
-- Modern, responsive design with Tailwind CSS
-- Framer Motion animations
-- TypeScript for type safety
-- SEO optimized
-- Mobile-first approach
+## Stack
 
-### Backend (Node.js/Express)
-- RESTful API architecture
-- JWT authentication
-- Stripe subscription integration
-- Rate limiting & security middleware
-- Input validation
+| Part | Tech | Status |
+|------|------|--------|
+| `frontend/` | Next.js 14 (App Router), TypeScript, Tailwind CSS, Framer Motion, lucide-react, Nodemailer | **Live**: this is the website, deployed on Vercel |
+| `backend/` | Node.js / Express | Prototype only: not deployed and not called by the frontend; uses in-memory storage |
 
-## 📁 Project Structure
+The frontend handles its own contact and newsletter forms through Next.js API routes (`frontend/src/app/api/contact`, `frontend/src/app/api/newsletter`), which send email over SMTP. Pricing is fetched at runtime from the public VoxTrade API (`https://api.voxtradeapp.com/api/v1/subscription-plans`).
+
+## Structure
 
 ```
 voxtrade-website/
-├── frontend/                 # Next.js frontend
-│   ├── src/
-│   │   ├── app/             # App router pages
-│   │   ├── components/      # React components
-│   │   ├── lib/             # Utilities & API
-│   │   └── styles/          # Global styles
-│   ├── public/              # Static assets
-│   └── package.json
-│
-├── backend/                  # Node.js backend
-│   ├── src/
-│   │   ├── controllers/     # Request handlers
-│   │   ├── middleware/      # Express middleware
-│   │   ├── models/          # Database models
-│   │   ├── routes/          # API routes
-│   │   └── index.js         # Entry point
-│   └── package.json
-│
-└── README.md
+├── frontend/              # Live Next.js site (Vercel root directory)
+│   ├── src/app/           # Pages + API routes (contact, newsletter)
+│   ├── src/components/    # Navbar, Hero, Pricing, Footer, ...
+│   ├── src/lib/mailer.ts  # SMTP sending for the forms
+│   ├── public/            # Images, favicons, QR code
+│   └── .env.local.example # Template for frontend env vars
+├── backend/               # Express prototype (unused)
+│   ├── src/               # routes / controllers / middleware
+│   └── .env.example       # Template for backend env vars
+├── docs/                  # CHANGELOG.md, OPEN_ITEMS.md
+└── netlify.toml           # Legacy, from the old Netlify deploy (not used)
 ```
 
-## 🛠️ Setup Instructions
+## Setup
 
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn
+Requires Node.js 18+ (tested on Node 22) and npm.
 
-### Frontend Setup
+### Frontend (the website)
 
 ```bash
-cd frontend
+git clone https://github.com/Hassan663/voxtrade_Website.git
+cd voxtrade_Website/frontend
 npm install
-npm run dev
+cp .env.local.example .env.local   # fill in real SMTP values (only needed for the forms)
+npm run dev                        # http://localhost:3000
+npm run build                      # production build
 ```
 
-The frontend will run at `http://localhost:3000`
+The site builds and runs without `.env.local`. Only the contact and newsletter forms need the SMTP variables, and they need them at runtime.
 
-### Backend Setup
+### Backend (optional prototype)
 
 ```bash
-cd backend
-cp .env.example .env
-# Edit .env with your configuration
+cd voxtrade_Website/backend
 npm install
-npm run dev
+cp .env.example .env               # optional; defaults work for local testing
+npm run dev                        # http://localhost:5000 (health check: /health)
 ```
 
-The backend will run at `http://localhost:5000`
+## Environment variables (names only)
 
-## 🎨 Design System
+**Frontend** (`frontend/.env.local` locally; Vercel → Project Settings → Environment Variables in production):
 
-### Colors
-- Primary: `#00FFC8` (Cyan/Teal)
-- Background: `#000000` (Black)
-- Cards: `#0D0D0D`, `#1A1A1A`
-- Text: White, Gray variants
+- `SMTP_HOST`
+- `SMTP_PORT`
+- `SMTP_USER`
+- `SMTP_PASS`: for Gmail / Google Workspace this is an App Password
+- `CONTACT_TO`: where form submissions are delivered
 
-### Typography
-- Font Family: Sora (Google Fonts)
-- Weights: 300, 400, 500, 600, 700, 800
+No `NEXT_PUBLIC_*` variables are used.
 
-## 📄 Pages
+**Backend** (`backend/.env`): `PORT`, `NODE_ENV`, `FRONTEND_URL`, `JWT_SECRET`, `JWT_EXPIRE`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`. `backend/.env.example` also lists `MONGODB_URI`, `EMAIL_*` and `STRIPE_PRICE_*`, but the current code doesn't read them.
 
-| Page | Path | Description |
-|------|------|-------------|
-| Home | `/` | Main landing page with all sections |
-| About | `/about` | Company story and values |
-| Blog | `/blog` | Articles and market insights |
-| Contact | `/contact` | Contact form |
-| Privacy | `/privacy` | Privacy policy |
-| Terms | `/terms` | Terms of service |
+Never commit `.env` or `.env.local`; both are gitignored.
 
-## 🔌 API Endpoints
+## Deployment
 
-### Authentication
-- `POST /api/auth/register` - Register new user
-- `POST /api/auth/login` - Login user
-- `POST /api/auth/forgot-password` - Request password reset
-- `POST /api/auth/reset-password/:token` - Reset password
-- `GET /api/auth/verify-email/:token` - Verify email
+The frontend deploys automatically: **push to `main` on Hassan663/voxtrade_Website → Vercel builds and deploys `frontend/`** (Vercel project root directory = `frontend`). Set the frontend environment variables in Vercel project settings; changing them needs a redeploy. The backend isn't deployed.
 
-### Users
-- `GET /api/users/me` - Get current user
-- `PUT /api/users/me` - Update profile
-- `PUT /api/users/change-password` - Change password
-- `DELETE /api/users/me` - Delete account
+## Docs
 
-### Newsletter
-- `POST /api/newsletter/subscribe` - Subscribe to newsletter
-- `POST /api/newsletter/unsubscribe` - Unsubscribe
-- `GET /api/newsletter/confirm/:token` - Confirm subscription
+- [docs/CHANGELOG.md](docs/CHANGELOG.md): history by date
+- [docs/OPEN_ITEMS.md](docs/OPEN_ITEMS.md): known pending items and technical debt
 
-### Contact
-- `POST /api/contact` - Submit contact form
-
-### Subscription
-- `POST /api/subscription/create-checkout-session` - Create Stripe checkout
-- `GET /api/subscription/status` - Get subscription status
-- `POST /api/subscription/cancel` - Cancel subscription
-- `POST /api/subscription/apply-promo` - Apply promo code
-- `POST /api/subscription/webhook` - Stripe webhook
-
-## 🔧 Environment Variables
-
-### Frontend (.env.local)
-```
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
-```
-
-### Backend (.env)
-```
-PORT=5000
-NODE_ENV=development
-FRONTEND_URL=http://localhost:3000
-MONGODB_URI=mongodb://localhost:27017/voxtrade
-JWT_SECRET=your-secret-key
-STRIPE_SECRET_KEY=sk_test_xxx
-STRIPE_WEBHOOK_SECRET=whsec_xxx
-```
-
-## 🚀 Deployment
-
-### Frontend (Vercel)
-```bash
-cd frontend
-vercel
-```
-
-### Backend (DigitalOcean/Railway/Render)
-```bash
-cd backend
-# Set environment variables
-npm start
-```
-
-## 📱 Mobile App Links
-
-- iOS App Store: Coming Soon
-- Google Play Store: Coming Soon
-
-## 📞 Support
-
-- Email: support@voxtradeapp.com
-- Website: https://voxtradeapp.com
-
-## 📄 License
-
-Copyright © 2026 VoxTrade. All rights reserved.
+© 2026 VoxTrade. All rights reserved.
