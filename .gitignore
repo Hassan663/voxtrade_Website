@@ -1,0 +1,15 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Secrets (never commit)
+.env
+.env.local
+.env.*.local
+*.pem
+
+# Dependencies / build output
+node_modules/
+.next/
+out/
+dist/
